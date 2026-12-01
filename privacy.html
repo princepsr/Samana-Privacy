@@ -31,14 +31,15 @@
 
 <p class="meta"><a href="./">Samana home</a></p>
 <h1>Privacy Policy</h1>
-<p class="meta">Samana for Android · Effective 25 November 2026 · Last updated 25 November 2026</p>
+<p class="meta">Samana for Android · Effective 2 December 2026 · Last updated 2 December 2026</p>
 
 <div class="summary">
 <strong>The short version</strong>
 <ul>
   <li>Your check-ins, meals, cycle, body details and progress are stored <strong>on your phone first</strong>. You can use Samana without an account.</li>
-  <li>If you <strong>sign in with Google</strong> and you are in your free week or have Samana Pro, we back your data up to our cloud database so you can restore it on a new phone. Only your account can read it. On the free Basics plan nothing new is backed up, and nothing is ever deleted from the cloud because of a plan change.</li>
+  <li>If you <strong>sign in with Google</strong> and you have Samana Pro (including its free trial), we back your data up to our cloud database so you can restore it on a new phone. Only your account can read it. Without Pro nothing new is backed up, and nothing is ever deleted from the cloud because of a plan change.</li>
   <li>If you ask for a <strong>smart meal check</strong>, the text of that meal is sent to our server and to Google's Gemini AI to write the tip.</li>
+  <li>Samana Pro can start with a <strong>free trial</strong> run by Google Play. Google Play handles your payment details and we never see your card. You can cancel any time in Google Play.</li>
   <li>We <strong>never sell your data</strong>, we show <strong>no ads</strong>, and we do not use or share your health data for advertising.</li>
   <li>You can <strong>delete everything</strong>, including the cloud copy, from Settings inside the app at any time.</li>
 </ul>
@@ -79,7 +80,7 @@
 
 <table>
 <tr><th style="width:23%">Information</th><th>What exactly</th><th style="width:25%">Where it goes</th></tr>
-<tr><td><strong>Your answers</strong><br>(you enter)</td><td>Quiz answers: what is hardest day to day, your cycle pattern, your kitchen (for example South Asian, Mediterranean, plant-based), how much you move now, and any medicines you choose to note.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
+<tr><td><strong>Your answers</strong><br>(you enter)</td><td>Quiz answers: what is hardest day to day, the one thing you said would help most, your cycle pattern, your kitchen (for example South Asian, Mediterranean, plant-based), how much you move now, and any medicines you choose to note.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
 <tr><td><strong>Body details</strong><br>(you enter, optional to skip)</td><td>Age, height, weight, waist (optional) and your unit choice (kg/cm or lb/ft). You can add, change or remove them later in Settings.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
 <tr><td><strong>Companion settings</strong><br>(you enter)</td><td>Your first name (optional), the name you give your companion, the tone you choose, and whether reminders are on.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
 <tr><td><strong>Daily check-ins</strong><br>(you enter)</td><td>Sleep, energy and stress scores (1 to 5), symptoms and how strong they are, mood, supplements you tick, notes, whether you moved that day, and cycle details such as period start and end dates and spotting.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
@@ -87,8 +88,8 @@
 <tr><td><strong>Activity</strong><br>(created by using the app)</td><td>A simple record that you did something on a date: for example a glass of water, a workout or tiny version, a breathing minute, reading a guide, logging symptoms, a mood check-in, or answering a rating prompt. These power your progress ring, first-week path and "share my week" picture.</td><td>Your phone. Also our cloud backup if you sign in.</td></tr>
 <tr><td><strong>Account details</strong><br>(only if you sign in)</td><td>When you choose Continue with Google: your email address, name, profile picture and a unique account id from Google. We do not receive your Google password.</td><td>Our cloud account service (Supabase).</td></tr>
 <tr><td><strong>Anonymous id</strong><br>(created by the app)</td><td>A random identifier created automatically on your first use. It is not linked to your name or email. It lets the meal check and basic usage counting work before you sign in, and prevents abuse of the meal check.</td><td>Our cloud account service.</td></tr>
-<tr><td><strong>Purchase status</strong></td><td>Whether you have Samana Pro and for how long, and an anonymous purchase id. Google Play processes the payment. We never see your card or bank details.</td><td>Google Play and RevenueCat (our subscription provider).</td></tr>
-<tr><td><strong>Usage events</strong><br>(created by the app)</td><td>Event <em>names</em> only, from a short fixed list: onboarding started, quiz step reached, quiz completed, plan viewed, rating prompt shown, paywall viewed or closed, plan option chosen, purchase started, completed or failed, purchases restored, and the code of a creator link you opened. Each is stored with a date and your anonymous or account id. They <strong>never</strong> contain symptoms, cycle, meals, body details or any other health data.</td><td>Our cloud database.</td></tr>
+<tr><td><strong>Purchase status</strong></td><td>Whether you have Samana Pro, whether it is running as a free trial, when it renews or ends, and an anonymous purchase id. Google Play processes the payment. We never see your card or bank details.</td><td>Google Play and RevenueCat (our subscription provider).</td></tr>
+<tr><td><strong>Usage events</strong><br>(created by the app)</td><td>Event <em>names</em> only, from a short fixed list: onboarding started, quiz step reached, quiz completed, plan viewed, your first week viewed, rating prompt shown, paywall viewed or closed (with which screen opened it), plan option chosen, purchase started, completed or failed (with the kind of plan, such as yearly with free trial, yearly or monthly), purchases restored, which kind of plan you have when you open the app (free trial, free or Pro), and the code of a creator link you opened. Each is stored with a date and your anonymous or account id. They <strong>never</strong> contain symptoms, cycle, meals, body details or any other health data.</td><td>Our cloud database.</td></tr>
 <tr><td><strong>Technical data</strong><br>(sent automatically)</td><td>When your phone connects to our servers or our providers, they receive standard technical information such as your IP address, device type and Android version, and the time of the request. We do not use this to profile you; it exists in the providers' security and operations logs.</td><td>Our providers' servers.</td></tr>
 </table>
 
@@ -106,19 +107,19 @@
 <table>
 <tr><th style="width:30%">Permission</th><th>Why Samana needs it</th></tr>
 <tr><td><strong>Microphone</strong> (<code>RECORD_AUDIO</code>)</td><td>Only when you tap <strong>Speak</strong> to describe a meal by voice. Android asks you the first time. Samana does not record or keep audio: it keeps only the text. See "Voice input" in section 6.</td></tr>
-<tr><td><strong>Notifications</strong> (Android 13 and later)</td><td>To send the gentle reminders you turn on (check-in, water, a walk, movement, wind-down) and a short alert when a breathing or workout timer finishes while your phone is locked. Reminders are scheduled on your phone. Nothing is sent from a server.</td></tr>
+<tr><td><strong>Notifications</strong> (Android 13 and later)</td><td>To send the gentle reminders you turn on (check-in, water, a walk, movement, wind-down), one heads-up before a free trial turns into a paid plan if you have started one, and a short alert when a breathing or workout timer finishes while your phone is locked. Reminders are scheduled on your phone. Nothing is sent from a server.</td></tr>
 <tr><td><strong>Internet</strong></td><td>To back up and restore your data if you sign in, to run the smart meal check, to sign in, to handle purchases and to count basic usage. Samana works offline for everything else.</td></tr>
 <tr><td><strong>Vibrate</strong> and <strong>keep the screen awake</strong></td><td>Gentle taps during exercises and breathing, and keeping the screen on while a timed session is running.</td></tr>
 <tr><td><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>So your reminders are put back after you restart your phone.</td></tr>
-<tr><td><strong>Google Play Billing</strong></td><td>To show prices and handle Samana Pro through Google Play.</td></tr>
+<tr><td><strong>Google Play Billing</strong></td><td>To show prices and handle Samana Pro and its free trial through Google Play.</td></tr>
 </table>
 <p>Samana does <strong>not</strong> ask for storage, location, contacts, camera, calendar, phone or SMS permissions, and it blocks "draw over other apps" and external-storage permissions.</p>
 
 <h2 id="use">5. How we use your information</h2>
 <ul>
   <li><strong>To run the app you asked for:</strong> to build your plan, choose your day's steps and movement, show your cycle, progress and insights, send reminders you turned on, and give meal tips.</li>
-  <li><strong>To back up and restore:</strong> if you sign in and have the free week or Pro, to keep your data safe and bring it to a new phone.</li>
-  <li><strong>To provide Pro:</strong> to unlock paid features and restore purchases.</li>
+  <li><strong>To back up and restore:</strong> if you sign in and have Pro (including its free trial), to keep your data safe and bring it to a new phone.</li>
+  <li><strong>To provide Pro:</strong> to unlock paid features, run your free trial, remind you before it ends, and restore purchases.</li>
   <li><strong>To keep the service safe and affordable:</strong> to stop abuse of the meal check and to fix problems.</li>
   <li><strong>To improve Samana:</strong> to understand, using event names only, where people get stuck, never using your health data.</li>
   <li><strong>To meet legal duties</strong> and to answer your requests.</li>
@@ -130,10 +131,10 @@
 <tr><th style="width:28%">Feature</th><th>What happens</th></tr>
 <tr><td><strong>Everyday use</strong></td><td>Your data is written to storage on your phone first, so Samana works offline and without an account. Android's automatic app backup is switched off for Samana, so your data is not copied to Google Drive or other backups by Android; the only cloud copy is the one you choose by signing in.</td></tr>
 <tr><td><strong>Cloud backup (only if you sign in)</strong></td><td>Your answers, body details, companion settings, check-ins, meals and activity are copied to our database, stored by Supabase. Row-level security means each account can read only its own rows. Sync happens in the background when you are online.</td></tr>
-<tr><td><strong>Smart meal check</strong></td><td>When you tap Check this meal, the text of the meal and your kitchen type (for example "Mediterranean") are sent to our server and then to Google's Gemini API, which writes a one-line tip. Your name, email and account id are not sent to Gemini. To keep costs down, common meals and their results are stored in a shared cache that holds the meal wording and the result only, not who asked. Please do not put personal details in a meal note. If you have used your free smart checks, or you are offline, a simple check on your phone is used instead and nothing is sent.</td></tr>
+<tr><td><strong>Smart meal check</strong></td><td>When you tap Check this meal, the text of the meal and your kitchen type (for example "Mediterranean") are sent to our server and then to Google's Gemini API, which writes a one-line tip. Your name, email and account id are not sent to Gemini. To keep costs down, common meals and their results are stored in a shared cache that holds the meal wording and the result only, not who asked. Please do not put personal details in a meal note. Smart checks are part of Samana Pro and its free trial. Without Pro, or when you are offline, a simple check on your phone is used instead and nothing is sent.</td></tr>
 <tr><td><strong>Voice input</strong></td><td>When you tap Speak, Samana uses the speech recognition service built into your Android phone and receives only the resulting text. On Android that service is normally provided by Google, and depending on your phone and settings the audio may be processed by Google under Google's own privacy policy. Samana never receives, stores or uploads the audio.</td></tr>
 <tr><td><strong>Sign-in</strong></td><td>Handled by Google. See section 7.</td></tr>
-<tr><td><strong>Purchases</strong></td><td>Handled by Google Play and RevenueCat. RevenueCat receives an anonymous purchase id and your purchase status so it can tell Samana whether Pro is active. It does not receive your health data.</td></tr>
+<tr><td><strong>Purchases</strong></td><td>Handled by Google Play and RevenueCat. RevenueCat receives an anonymous purchase id and your purchase status (including whether you are in a free trial and when it ends) so it can tell Samana whether Pro is active. It does not receive your health data.</td></tr>
 <tr><td><strong>Usage events</strong></td><td>Event names (section 3) are sent to our database using your anonymous or account id.</td></tr>
 <tr><td><strong>Reminders and timers</strong></td><td>Scheduled and shown entirely on your phone.</td></tr>
 </table>
@@ -150,6 +151,14 @@
 
 <h2 id="health">8. Health information and your consent</h2>
 <p>Much of what you enter in Samana, such as symptoms, cycle dates, body details and mood, is sensitive health information. We handle it only with your consent, which you give by choosing to enter it and, for cloud backup, by choosing to sign in. You can withdraw consent at any time by deleting your data (section 12). It is optional to enter any of it: you can use many parts of Samana with less information, with a less personalised plan as the only difference. We never use your health information for advertising and we never share it with advertisers, insurers, employers or data brokers.</p>
+<h3>If you live in the United States</h3>
+<p>Some US states, such as Washington, give consumer health data extra protection. This is our notice for people in the United States:</p>
+<ul>
+  <li><strong>What we collect:</strong> the symptoms, cycle and period dates, mood, body details, medicines and supplements you note, meals, and what you tell us is hardest and would help most.</li>
+  <li><strong>Why:</strong> only to provide the features you use, such as your plan, insights and reminders, and your backup if you sign in.</li>
+  <li><strong>Who receives it:</strong> only the providers in section 9 that run Samana, for example Supabase for your cloud backup, and, without your name, the text of a meal sent to Google's Gemini API when you ask for a smart check. We do not sell it, we do not share it with advertisers, and we use no advertising or tracking tools. We do not collect your location.</li>
+  <li><strong>Your choices:</strong> you can ask to see, delete or withdraw consent for your health data at any time, in the app or by writing to the address in section 17. We will not treat you differently for doing so.</li>
+</ul>
 
 <h2 id="providers">9. Who handles data for us</h2>
 <p>These companies process data only to provide their service to us, under their own privacy policies and security terms.</p>
@@ -158,7 +167,7 @@
 <tr><td><strong>Supabase</strong></td><td>Hosts our database, account sign-in and the server functions for the meal check and account deletion.</td><td>Everything in your cloud backup if you sign in; usage events; technical data.</td></tr>
 <tr><td><strong>Google (Gemini API)</strong></td><td>Writes the tip for a smart meal check.</td><td>Meal text and kitchen type. No name, email or account id.</td></tr>
 <tr><td><strong>Google (Sign-in, Play, Android speech)</strong></td><td>Signs you in, processes Play payments, and provides the phone's speech recognition.</td><td>As described in sections 6 and 7.</td></tr>
-<tr><td><strong>RevenueCat</strong></td><td>Manages subscriptions and Pro access.</td><td>Anonymous purchase id, purchase status, store country.</td></tr>
+<tr><td><strong>RevenueCat</strong></td><td>Manages subscriptions and Pro access.</td><td>Anonymous purchase id, purchase status (including free trial status), store country.</td></tr>
 </table>
 <p>We may also disclose information if the law requires it, to protect people's safety or our rights, or in a sale or merger of Samana (in which case this policy would continue to protect your information or you would be told first).</p>
 
