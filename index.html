@@ -2,58 +2,665 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samana: a calm companion for PCOS</title>
-<meta name="description" content="Samana is a free lifestyle app for people with PCOS: a plan that fits your body, small daily steps, a cycle tracker for irregular cycles, and gentle reminders. No calorie counting, no guilt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samana: a calm companion for PMOS (formerly PCOS)</title>
+<meta name="description" content="PMOS, formerly PCOS, explained plainly: what it affects, which myths to ignore, and how the Samana app helps with one small step a day.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samana.sudoexplain.dev/">
+<meta property="og:title" content="Samana: a calm companion for PMOS (formerly PCOS)">
+<meta property="og:description" content="Plain answers about PMOS, and one small step a day. No calorie counting, no guilt.">
+<meta property="og:image" content="https://samana.sudoexplain.dev/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBEFED">
+<script>if ('IntersectionObserver' in window) document.documentElement.className = 'js';</script>
 <style>
-  :root { --sage:#4F7359; --sagelight:#E8EFE9; --linen:#FAF8F5; --ink:#222523; --muted:#4B554F; --card:#fff; }
-  body { margin:0; background:var(--linen); color:var(--ink); font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  main { max-width:700px; margin:0 auto; padding:44px 20px 80px; }
-  .top { text-align:center; }
-  img { width:220px; max-width:70%; height:auto; }
-  h1 { font:600 34px/1.2 Georgia,"Times New Roman",serif; color:var(--sage); margin:22px 0 10px; }
-  h2 { font:600 22px/1.3 Georgia,"Times New Roman",serif; color:var(--sage); margin:40px 0 10px; }
-  p.lead { color:var(--muted); font-size:19px; margin:0 auto 12px; max-width:600px; }
-  ul.cards { list-style:none; padding:0; margin:0; }
-  ul.cards li { background:var(--card); border-radius:16px; padding:16px 20px; margin:10px 0; box-shadow:0 1px 8px rgba(32,40,32,.06); }
-  ul.cards li strong { color:var(--sage); display:block; }
-  .box { background:var(--sagelight); border-radius:16px; padding:18px 22px; }
-  .box ul { margin:8px 0 0; padding-left:20px; }
-  footer { color:var(--muted); font-size:15px; text-align:center; margin-top:40px; }
+  :root { --night:#22362A; --sage:#4F7359; --mint:#BFD8C4; --sagelight:#E8EFE9; --linen:#FAF8F5; --card:#fff; --soft:#F4EFEA; --ink:#2F3832; --muted:#4B554F; --terra:#C86D51; --peach:#F2B8A0; --line:#EBE6DF; --serif:Georgia,"Times New Roman",serif; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--linen); color:var(--ink); font:17px/1.6 "Open Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow-x:clip; }
+  h1,h2 { font-family:var(--serif); font-weight:600; line-height:1.15; margin:0 0 14px; text-wrap:balance; }
+  h1 { font-size:clamp(36px,9vw,64px); }
+  h2 { font-size:clamp(30px,7vw,44px); color:var(--sage); }
+  h3 { margin:0 0 4px; font-size:19px; color:var(--sage); }
+  p { margin:0 0 14px; }
   a { color:var(--sage); }
+  button { font:inherit; }
+  .wrap { max-width:980px; margin:0 auto; padding-left:22px; padding-right:22px; }
+  section { padding-top:64px; padding-bottom:64px; }
+  @media (max-width:760px) { section { padding-top:48px; padding-bottom:48px; } }
+  section > :last-child, .wrap > :last-child { margin-bottom:0; }
+  .lead { font-size:18px; color:var(--muted); max-width:560px; }
+  .small { font-size:13px; opacity:.8; }
+  .btn { display:inline-block; background:var(--sage); color:#fff; text-decoration:none; padding:15px 28px; border-radius:999px; font-weight:700; transition:transform .15s; }
+  .btn:active { transform:scale(.96); }
+  .bar { position:fixed; top:0; left:0; height:4px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--terra),var(--peach)); z-index:20; }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; background:var(--night); color:#EEF3EF; min-height:100vh; min-height:100svh; padding:18px 0 40px; display:flex; flex-direction:column; }
+  .hero a { color:var(--mint); }
+  .blob { position:absolute; width:70vmax; height:70vmax; border-radius:50%; filter:blur(60px); opacity:.45; animation:drift 14s ease-in-out infinite alternate; }
+  .blob.a { background:radial-gradient(circle,#4F7359,transparent 65%); top:-25vmax; right:-25vmax; }
+  .blob.b { background:radial-gradient(circle,#C86D51,transparent 65%); bottom:-35vmax; left:-30vmax; animation-delay:-6s; }
+  @keyframes drift { to { transform:translate(8vmax,6vmax) scale(1.15); } }
+  .top { position:relative; display:flex; justify-content:space-between; align-items:center; width:100%; }
+  .top strong { font:600 24px var(--serif); }
+  .herogrid { position:relative; flex:1; width:100%; display:grid; gap:8px; align-content:center; justify-items:center; text-align:center; }
+  .hero h1 span { display:inline-block; opacity:0; transform:translateY(.6em); animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .hero p { color:#D5E2D8; margin-left:auto; margin-right:auto; }
+  .orbit { width:min(68vw,320px); height:auto; }
+  .orbit .arc { fill:none; stroke-width:14; stroke-linecap:round; }
+  .orbit .spin { transform-origin:150px 150px; animation:spin 40s linear infinite; }
+  .orbit .dot { transform-origin:150px 150px; animation:spin 7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .orbit text { fill:#fff; text-anchor:middle; }
+  .orbit .sub { font-size:17px; fill:var(--mint); }
+  .hero .btn { background:var(--linen); color:var(--night); }
+  .cue { position:relative; align-self:center; width:22px; height:34px; border:2px solid var(--mint); border-radius:12px; margin-top:18px; }
+  .cue::after { content:""; position:absolute; left:8px; top:6px; width:3px; height:7px; border-radius:3px; background:var(--mint); animation:cue 1.6s infinite; }
+  @keyframes cue { 60% { transform:translateY(11px); opacity:0; } }
+
+  .marquee { background:var(--terra); color:#fff; overflow:hidden; white-space:nowrap; padding:12px 0; font:600 18px var(--serif); }
+  .marquee div { display:inline-block; animation:slide 22s linear infinite; }
+  .marquee span { padding:0 18px; }
+  @keyframes slide { to { transform:translateX(-50%); } }
+
+  /* signals */
+  .thread { position:relative; list-style:none; margin:30px 0 24px; padding:0; }
+  .thread::before, .thread::after { content:""; position:absolute; left:13px; top:0; bottom:0; width:3px; background:var(--line); border-radius:3px; }
+  .thread::after { bottom:auto; height:var(--fill,100%); background:linear-gradient(var(--sage),var(--terra)); }
+  .thread li { position:relative; z-index:1; margin:0 0 12px 40px; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:18px; transition:transform .5s,box-shadow .5s,opacity .5s; }
+  .thread li::before { content:""; position:absolute; left:-35px; top:22px; width:19px; height:19px; border-radius:50%; background:var(--linen); border:3px solid var(--line); transition:.4s; }
+  .js .thread li { opacity:.45; transform:translateX(18px); }
+  .js .thread li.on { opacity:1; transform:none; box-shadow:0 10px 28px rgba(34,54,42,.1); }
+  .thread li.on::before { background:var(--terra); border-color:var(--peach); box-shadow:0 0 0 7px rgba(200,109,81,.16); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+  .chips button { cursor:pointer; padding:12px 20px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); transition:transform .15s,background .25s; }
+  .chips button:active { transform:scale(.92); }
+  .chips button[aria-pressed="true"] { background:var(--sage); border-color:var(--sage); color:#fff; }
+  .answer { background:var(--card); border-radius:22px; padding:22px; max-width:640px; box-shadow:0 14px 40px rgba(34,54,42,.1); }
+  .answer p:last-child { margin:0; }
+  .answer.pop { animation:pop .45s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop { from { opacity:0; transform:translateY(14px) scale(.96); } }
+
+  /* breathing */
+  .breathe { background:var(--night); color:#EEF3EF; text-align:center; }
+  .breathe h2 { color:#fff; }
+  .breathe p { color:#D5E2D8; margin-left:auto; margin-right:auto; }
+
+  /* myths flip */
+  .myths { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); align-items:start; gap:12px; margin-top:22px; }
+  .flip { display:block; width:100%; cursor:pointer; text-align:left; color:var(--ink); background:var(--card); border:1px solid var(--line); border-left:5px solid var(--terra); border-radius:20px; padding:18px 56px 18px 20px; position:relative; transition:background .3s,border-color .3s,transform .15s; }
+  .flip:active { transform:scale(.98); }
+  .flip::after { content:"+"; position:absolute; right:16px; top:18px; width:30px; height:30px; border-radius:50%; background:var(--terralight,#F8EBE7); color:var(--terra); font:400 22px/28px var(--serif); text-align:center; transition:transform .3s,background .3s,color .3s; }
+  .flip em { display:block; font-style:normal; font-size:13px; font-weight:700; color:var(--terra); }
+  .flip strong { font:400 19px/1.4 var(--serif); background:linear-gradient(var(--terra),var(--terra)) 0 56%/0 2px no-repeat; transition:background-size .5s; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .flip .truth { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s; }
+  .flip .truth > span { overflow:hidden; visibility:hidden; transition:visibility .4s; }
+  .flip .truth b { display:block; margin-top:12px; font-size:13px; color:var(--sage); }
+  .flip[aria-expanded="true"] { background:var(--sagelight); border-color:var(--sage); }
+  .flip[aria-expanded="true"] strong { background-size:100% 2px; color:var(--muted); }
+  .flip[aria-expanded="true"] .truth { grid-template-rows:1fr; }
+  .flip[aria-expanded="true"] .truth > span { visibility:visible; }
+  .flip[aria-expanded="true"]::after { transform:rotate(45deg); background:var(--sage); color:#fff; }
+  .count { font-weight:700; color:var(--sage); margin:16px 0 0; }
+  .band { background:var(--soft); }
+
+
+  /* phone story */
+  .story { background:var(--soft); }
+  .story > .wrap { padding-top:64px; }
+  .slide { padding:0 22px 40px; text-align:center; }
+  .slide img { width:230px; max-width:70%; height:auto; border:7px solid #2c332e; border-radius:28px; }
+  .js .track { height:260vh; }
+  .js .track.done { height:100vh; height:100svh; }
+  .js .track.done .dots { visibility:hidden; }
+  html { overflow-anchor:none; }
+  .js .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:grid; grid-template-rows:auto 1fr; align-items:center; justify-items:center; padding:22px 0 106px; }
+  .js .captions { display:grid; width:100%; }
+  .js .slide { padding:0 22px; }
+  .js .slide img { display:none; }
+  .js .captions .slide { grid-area:1/1; opacity:0; transform:translateY(20px); transition:opacity .4s,transform .4s; }
+  .js .captions .slide.now { opacity:1; transform:none; }
+  .phone { display:none; }
+  .js .phone { display:block; position:relative; height:min(56svh,540px); aspect-ratio:864/1939; border:8px solid #2c332e; border-radius:32px; overflow:hidden; background:var(--card); box-shadow:0 30px 60px rgba(34,54,42,.28); }
+  .phone img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; transform:translateX(105%); transition:transform .6s cubic-bezier(.3,.8,.2,1); }
+  .phone img.now { transform:none; }
+  .phone img.past { transform:translateX(-35%); opacity:0; }
+  .dots { position:absolute; bottom:88px; left:0; right:0; display:none; justify-content:center; gap:8px; }
+  .js .dots { display:flex; }
+  .dots i { width:8px; height:8px; border-radius:8px; background:#cfc8be; transition:.3s; }
+  .dots i.now { width:28px; background:var(--sage); }
+
+  .trust { background:var(--sage); color:#EEF3EF; }
+  .trust h2, .trust h3, .trust a { color:#fff; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-top:22px; }
+  .rules div { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:18px; padding:20px; }
+  .end { padding-top:48px; padding-bottom:40px; max-width:640px; }
+  .end .card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px 24px; }
+  .end h2 { font-size:30px; }
+  .end p { margin-bottom:10px; }
+  .end ul { list-style:none; margin:0 0 16px; padding:0; }
+  .end li { padding:9px 0 9px 28px; position:relative; border-bottom:1px solid var(--line); }
+  .end li::before { content:""; position:absolute; left:4px; top:17px; width:10px; height:10px; border-radius:50%; background:var(--sage); }
+  .end .note { color:var(--muted); font-size:15px; margin-bottom:18px; }
+  .end .btn { display:block; text-align:center; margin-top:10px; }
+  .end .btn[hidden], .cta[hidden], .soon[hidden] { display:none; }
+  .end .soon { margin:12px 0 0; text-align:center; }
+  .data { margin-top:32px; padding:0 4px; font-size:15px; color:var(--muted); }
+  .data h3 { margin-bottom:8px; }
+  footer { padding:32px 0 110px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); text-align:center; }
+
+  .cta { position:fixed; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:420px; margin:0 auto; text-align:center; z-index:15; box-shadow:0 12px 30px rgba(34,54,42,.35); transform:translateY(160%); visibility:hidden; transition:transform .4s,visibility .4s,scale .2s; }
+  .cta.show { transform:none; visibility:visible; }
+
+  .js .fade { opacity:0; transform:translateY(28px); transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1); }
+  .js .fade.seen { opacity:1; transform:none; }
+
+  /* light theme: the app's linen, sage and peach instead of deep green */
+  .hero { background:linear-gradient(180deg,#FDF0EA 0%,#FAF8F5 55%,#E8EFE9 100%); color:var(--ink); }
+  .hero a { color:var(--sage); }
+  .hero h1, .top strong { color:var(--sage); }
+  .hero p { color:var(--muted); }
+  .blob.a { background:radial-gradient(circle,#BFD8C4,transparent 65%); opacity:.7; }
+  .blob.b { background:radial-gradient(circle,#F2B8A0,transparent 65%); opacity:.55; }
+  .orbit text { fill:var(--ink); }
+  .orbit .sub { fill:var(--muted); }
+  .orbit .dot { fill:var(--sage); }
+  .hero .btn { background:var(--sage); color:#fff; }
+  .cue { border-color:var(--sage); }
+  .cue::after { background:var(--sage); }
+  .marquee { background:var(--linen); color:var(--sage); border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-weight:400; font-size:16px; }
+  .breathe { background:var(--sagelight); color:var(--ink); }
+  .breathe h2 { color:var(--sage); }
+  .breathe p { color:var(--muted); }
+  .trust { background:var(--sagelight); color:var(--ink); }
+  .trust h2, .trust a { color:var(--sage); }
+  .trust h3 { color:var(--sage); }
+  .rules div { background:var(--card); border-color:var(--line); }
+
+  /* texture and shapes: paper grain, curved section edges, leaves taken from the logo */
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:14; opacity:.14; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.35%22%2F%3E%3C%2Fsvg%3E"); }
+  main { overflow-x:clip; }
+  section { position:relative; }
+  main > section:not(.hero) { z-index:0; }
+  .band, .story, .breathe, .trust { margin-top:38px; margin-bottom:38px; }
+  .band::before, .story::before, .breathe::before, .trust::before,
+  .band::after, .story::after, .breathe::after, .trust::after { content:""; position:absolute; left:0; right:0; height:39px; background:var(--wave) center/100% 100% no-repeat; pointer-events:none; }
+  .band::before, .story::before, .breathe::before, .trust::before { top:-38px; }
+  .band::after, .story::after, .breathe::after, .trust::after { bottom:-38px; transform:scaleY(-1); }
+  .band, .story { --wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23F4EFEA%22%20d%3D%22M0%2040V22C60%202%20120%200%20190%2016s140%2022%20210-6v30z%22%2F%3E%3C%2Fsvg%3E"); }
+  .breathe, .trust { --wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23E8EFE9%22%20d%3D%22M0%2040V22C60%202%20120%200%20190%2016s140%2022%20210-6v30z%22%2F%3E%3C%2Fsvg%3E"); }
+  .band { background:radial-gradient(circle at 100% 0,rgba(242,184,160,.38),transparent 55%),radial-gradient(circle at 0 100%,rgba(191,216,196,.42),transparent 55%),var(--soft); }
+  .breathe, .trust { background:radial-gradient(circle at 50% 45%,#fff,transparent 62%),var(--sagelight); }
+  #why-it-feels { background:radial-gradient(circle at 100% 12%,rgba(191,216,196,.45),transparent 45%),radial-gradient(circle at 0 70%,rgba(242,184,160,.3),transparent 45%); }
+  #noticing { background:radial-gradient(circle at 0 0,rgba(242,184,160,.32),transparent 50%); }
+  #why-it-feels::after, #noticing::after, #get::after, .hero::after { content:""; position:absolute; z-index:-1; width:120px; height:120px; border-radius:0 100% 0 100%; background:linear-gradient(135deg,rgba(79,115,89,.28),rgba(191,216,196,.12)); pointer-events:none; }
+  #why-it-feels::after { right:-34px; top:40px; transform:rotate(14deg); }
+  #noticing::after { right:-20px; top:-10px; transform:rotate(-28deg); background:linear-gradient(135deg,rgba(200,109,81,.24),rgba(242,184,160,.1)); }
+  #get::after { left:-46px; top:-20px; transform:rotate(66deg); }
+  .hero::after { z-index:0; left:-44px; top:46%; width:100px; height:100px; transform:rotate(40deg); }
+  main h2 { padding-bottom:14px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2012%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23E29A84%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20d%3D%22M3%208C22%203%2038%203%2055%206s36%204%2062-3%22%2F%3E%3C%2Fsvg%3E") left bottom/120px 12px no-repeat; }
+  .breathe h2, #get h2 { background-position:center bottom; }
+  #get h2 { background-position:left bottom; }
+  .myths .flip:nth-child(even) { background:#FFF7F3; }
+  .myths .flip[aria-expanded="true"] { background:var(--sagelight); }
+  .answer { border-top:5px solid var(--peach); }
+  @supports (animation-timeline: view()) {
+    #why-it-feels::after, #noticing::after, #get::after { animation:float linear both; animation-timeline:view(); }
+    @keyframes float { from { translate:0 60px; rotate:-18deg; } to { translate:0 -60px; rotate:18deg; } }
+  }
+
+  /* tighter on phones: less air between sections, more on each screen */
+  @media (max-width:760px) {
+    section:not(.hero) { padding-top:32px; padding-bottom:32px; }
+    .band, .story, .breathe, .trust { margin-top:24px; margin-bottom:24px; }
+    .band::before, .story::before, .breathe::before, .trust::before, .band::after, .story::after, .breathe::after, .trust::after { height:25px; }
+    .band::before, .story::before, .breathe::before, .trust::before { top:-24px; }
+    .band::after, .story::after, .breathe::after, .trust::after { bottom:-24px; }
+    .story { padding-bottom:0; }
+    .story > .wrap { padding-top:16px; }
+    main h2 { font-size:28px; margin-bottom:10px; }
+    .lead { font-size:16px; }
+    .thread { margin:18px 0 16px; }
+    .thread li { padding:11px 15px; margin-bottom:9px; font-size:15px; line-height:1.5; }
+    .chips { gap:8px; margin:12px 0; }
+    .chips button { padding:9px 15px; font-size:15px; }
+    .answer { padding:18px; font-size:16px; }
+    .orb { width:180px; height:180px; margin:14px auto; }
+    .rules { gap:8px; margin-top:14px; }
+    .rules div { padding:14px 16px; font-size:15px; line-height:1.5; }
+    .end h2 { font-size:26px; }
+    .end li { padding-top:6px; padding-bottom:6px; }
+    .end li::before { top:15px; }
+    .data { margin-top:22px; font-size:14px; }
+    footer { padding:22px 0 32px; }
+  }
+
+  .buddy { display:flex; align-items:center; gap:10px; margin:0 0 14px; text-align:left; }
+  .buddy button { flex:none; width:58px; height:58px; padding:0; border:0; background:none; cursor:pointer; }
+  .buddy svg { width:100%; height:100%; animation:breathe 4.8s ease-in-out infinite; }
+  .buddy .joy, .buddy.hello .face { display:none; }
+  .buddy.hello .joy { display:inline; }
+  .buddy.hello button { animation:hop .5s; }
+  .buddy p { margin:0; background:var(--card); border:1px solid var(--line); border-radius:18px 18px 18px 4px; padding:10px 14px; font-size:15px; line-height:1.45; color:var(--ink); box-shadow:0 6px 18px rgba(34,54,42,.08); }
+  .breathe .buddy { justify-content:center; }
+  .breathe .buddy p { color:var(--ink); margin:0; }
+  @keyframes breathe { 50% { transform:scale(1.05); } }
+  @keyframes hop { 40% { transform:translateY(-9px) scale(1.08); } }
+  .ic { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; margin-right:7px; }
+  .rules .ic { width:22px; height:22px; vertical-align:-5px; margin-right:9px; color:var(--terra); }
+
+  @media (min-width:860px) {
+    .herogrid { grid-template-columns:1.2fr 1fr; text-align:left; justify-items:start; align-items:center; gap:40px; }
+    .hero p { margin-left:0; }
+    .orbit { justify-self:center; }
+    .js .stage { grid-template-rows:1fr; grid-template-columns:1fr 1fr; max-width:980px; margin:0 auto; padding:0 0 30px; }
+    .js .slide { text-align:left; }
+    .js .phone { height:min(72svh,600px); }
+    .dots { bottom:28px; }
+    .cta { left:auto; right:24px; bottom:24px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .hero h1 span, .js .fade, .js .thread li { opacity:1; transform:none; }
+  }
+  /* one colour family: sage on linen and white. Terracotta stays only in the logo and the companion's cheeks. */
+  :root { --terra:#4F7359; --peach:#A9C1AE; --terralight:#E8EFE9; --soft:#F1F3EE; }
+  body::after { display:none; }
+  .hero { background:linear-gradient(180deg,#E8EFE9 0%,#FAF8F5 70%); }
+  .blob { display:none; }
+  .bar { background:var(--sage); }
+  .marquee { background:var(--card); }
+  .band, .story, .breathe, .trust { background:#F1F3EE; --wave:none; margin-top:0; margin-bottom:0; }
+  .band::before, .story::before, .breathe::before, .trust::before, .band::after, .story::after, .breathe::after, .trust::after { display:none; }
+  #why-it-feels, #noticing { background:none; }
+  #why-it-feels::after, #noticing::after, #get::after, .hero::after { display:none; }
+  .thread::after { background:var(--sage); }
+  .thread li.on::before { box-shadow:0 0 0 6px rgba(79,115,89,.15); }
+  main h2 { background:none; padding-bottom:0; }
+  .myths .flip, .myths .flip:nth-child(even) { border-left-width:1px; border-left-color:var(--line); background:var(--card); }
+  .myths .flip[aria-expanded="true"] { background:var(--sagelight); border-color:var(--sage); }
+  .flip em { color:#6B8773; }
+  .answer { border-top-color:var(--sage); }
+  .breathe, .trust { background:var(--linen); }
+  .story .phone, .js .phone { box-shadow:0 24px 48px rgba(34,54,42,.18); }
+  /* the signature background: uneven rings, slowly turning */
+  :root { --rings:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20800%22%20fill%3D%22none%22%20stroke%3D%22%234F7359%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M474%20400C476%20414%20472%20435%20463%20445C453%20455%20433%20457%20419%20460C406%20462%20394%20462%20381%20460C367%20457%20347%20455%20337%20445C328%20435%20324%20414%20326%20400C327%20386%20338%20373%20347%20362C356%20350%20366%20338%20378%20333C391%20328%20409%20328%20422%20333C434%20338%20444%20350%20453%20362C462%20373%20473%20386%20474%20400Z%22%20stroke-opacity%3D%220.34%22%2F%3E%3Cpath%20d%3D%22M505%20400C508%20419%20499%20449%20485%20462C472%20476%20445%20477%20426%20481C407%20485%20391%20488%20372%20485C354%20481%20327%20476%20315%20462C304%20447%20301%20419%20302%20400C304%20381%20314%20361%20325%20345C336%20329%20352%20310%20369%20305C386%20299%20411%20305%20428%20312C445%20320%20458%20334%20471%20349C484%20363%20503%20381%20505%20400Z%22%20stroke-opacity%3D%220.32%22%2F%3E%3Cpath%20d%3D%22M537%20400C539%20424%20524%20460%20506%20477C489%20495%20457%20498%20434%20503C410%20509%20387%20516%20364%20512C341%20507%20309%20495%20296%20476C282%20457%20280%20425%20281%20400C281%20375%20287%20348%20300%20327C313%20306%20337%20281%20360%20276C382%20270%20413%20284%20435%20294C456%20304%20473%20317%20490%20335C507%20353%20534%20376%20537%20400Z%22%20stroke-opacity%3D%220.30%22%2F%3E%3Cpath%20d%3D%22M567%20400C569%20429%20546%20470%20525%20491C505%20513%20470%20520%20442%20529C413%20537%20381%20548%20354%20541C327%20534%20295%20512%20279%20488C263%20465%20261%20430%20259%20400C258%20370%20257%20333%20273%20307C288%20282%20323%20253%20351%20248C379%20243%20414%20264%20440%20276C467%20288%20489%20299%20510%20320C531%20341%20564%20371%20567%20400Z%22%20stroke-opacity%3D%220.28%22%2F%3E%3Cpath%20d%3D%22M593%20400C595%20433%20566%20477%20543%20504C519%20530%20484%20547%20451%20558C418%20569%20376%20581%20344%20571C313%20561%20283%20527%20265%20498C247%20470%20241%20435%20237%20400C234%20365%20227%20316%20244%20287C262%20257%20309%20227%20342%20222C376%20217%20415%20243%20447%20257C478%20270%20509%20279%20533%20303C558%20327%20591%20367%20593%20400Z%22%20stroke-opacity%3D%220.26%22%2F%3E%3Cpath%20d%3D%22M615%20400C615%20438%20584%20484%20559%20516C534%20548%20500%20578%20462%20592C425%20606%20370%20614%20335%20600C300%20586%20273%20541%20252%20507C232%20474%20219%20440%20213%20400C207%20360%20196%20300%20217%20267C237%20233%20295%20205%20335%20199C374%20194%20417%20220%20454%20234C491%20249%20531%20258%20558%20285C585%20313%20615%20362%20615%20400Z%22%20stroke-opacity%3D%220.25%22%2F%3E%3Cpath%20d%3D%22M632%20400C630%20444%20602%20490%20576%20528C550%20566%20516%20612%20474%20628C433%20645%20365%20646%20326%20627C287%20608%20263%20554%20240%20516C217%20478%20194%20445%20186%20400C178%20355%20168%20285%20191%20248C215%20212%20283%20186%20328%20179C373%20172%20420%20192%20463%20207C505%20222%20556%20234%20584%20266C612%20299%20633%20356%20632%20400Z%22%20stroke-opacity%3D%220.23%22%2F%3E%3Cpath%20d%3D%22M644%20400C642%20449%20621%20497%20595%20541C568%20586%20532%20647%20486%20666C440%20684%20362%20674%20319%20651C275%20628%20253%20569%20226%20527C198%20485%20165%20449%20155%20400C146%20351%20143%20273%20171%20233C198%20193%20272%20170%20322%20160C372%20150%20425%20160%20473%20174C521%20189%20581%20210%20609%20248C638%20285%20647%20351%20644%20400Z%22%20stroke-opacity%3D%220.21%22%2F%3E%3Cpath%20d%3D%22M655%20400C652%20454%20642%20507%20616%20557C590%20607%20549%20682%20498%20701C447%20720%20360%20698%20312%20672C263%20645%20238%20586%20207%20540C175%20495%20132%20453%20123%20400C115%20347%20123%20265%20155%20222C187%20179%20261%20155%20316%20141C371%20127%20433%20122%20486%20136C539%20151%20605%20187%20633%20231C661%20274%20657%20346%20655%20400Z%22%20stroke-opacity%3D%220.19%22%2F%3E%3Cpath%20d%3D%22M666%20400C664%20460%20667%20519%20640%20575C614%20630%20564%20713%20508%20732C452%20751%20360%20719%20306%20690C251%20661%20218%20606%20183%20558C147%20510%2097%20457%2091%20400C85%20343%20108%20261%20145%20214C181%20168%20250%20140%20309%20120C368%20100%20441%2079%20499%2095C557%20111%20626%20165%20654%20215C682%20266%20668%20340%20666%20400Z%22%20stroke-opacity%3D%220.17%22%2F%3E%3Cpath%20d%3D%22M681%20400C680%20465%20694%20534%20667%20594C639%20653%20577%20737%20516%20756C455%20775%20360%20738%20300%20709C239%20679%20192%20631%20152%20580C112%20529%2063%20462%2061%20400C58%20338%2098%20261%20138%20210C178%20159%20239%20121%20301%2095C363%2069%20451%2036%20512%2054C574%2072%20644%20145%20672%20202C700%20260%20682%20335%20681%20400Z%22%20stroke-opacity%3D%220.15%22%2F%3E%3Cpath%20d%3D%22M704%20400C705%20470%20724%20551%20694%20613C663%20676%20588%20753%20521%20773C454%20792%20361%20756%20293%20729C226%20701%20160%20661%20117%20606C73%20551%2031%20467%2034%20400C37%20333%2090%20262%20133%20206C176%20151%20226%2099%20292%2067C357%2035%20459%20-6%20525%2015C591%2036%20658%20127%20687%20191C717%20255%20703%20330%20704%20400Z%22%20stroke-opacity%3D%220.13%22%2F%3E%3Cpath%20d%3D%22M735%20400C738%20475%20755%20569%20720%20632C684%20696%20596%20762%20524%20782C452%20802%20360%20777%20286%20752C211%20728%20124%20693%2078%20634C33%20575%204%20472%2012%20400C20%20328%2082%20263%20127%20202C172%20141%20213%2071%20281%2035C349%20-2%20466%20-42%20536%20-17C606%207%20668%20111%20702%20181C735%20250%20732%20325%20735%20400Z%22%20stroke-opacity%3D%220.11%22%2F%3E%3C%2Fsvg%3E"); }
+  .hero::before, #noticing::before, .end::before, .trust::before { content:""; display:block; position:absolute; z-index:-1; width:760px; height:760px; left:50%; top:50%; background:var(--rings) center/contain no-repeat; translate:-50% -50%; pointer-events:none; animation:turn 120s linear infinite; }
+  .hero::before { z-index:0; width:860px; height:860px; top:58%; }
+  .breathe, .trust, #noticing, .end, main { overflow-x:clip; }
+  .breathe, .trust { overflow:clip; }
+  .breathe .wrap { position:relative; z-index:0; }
+  .trust::before { left:100%; top:0; }
+  #noticing::before { left:0; top:8%; opacity:.6; }
+  .end::before { left:100%; top:20%; opacity:.6; }
+  @keyframes turn { to { rotate:360deg; } }
+  /* opening: a bloom under the moon's phases. Blush is used only here. */
+  .hero { background:linear-gradient(180deg,#FBEFED 0%,#FAF8F5 65%); }
+  .hero::before { display:none; }
+  .bloomwrap { justify-self:center; text-align:center; }
+  .bloom { display:block; width:min(86vw,380px); height:auto; margin:0 auto; }
+  .petal { transform-box:view-box; transform-origin:150px 175px; animation:open 1.1s cubic-bezier(.2,.9,.3,1.15) both; }
+  @keyframes open { from { transform:scale(.1) rotate(-30deg); opacity:0; } }
+  .sway { transform-origin:150px 175px; animation:sway 9s ease-in-out 2s infinite alternate; }
+  @keyframes sway { to { transform:rotate(9deg) scale(1.03); } }
+  .moon { animation:appear .6s both; }
+  @keyframes appear { from { opacity:0; translate:0 10px; } }
+  .hero p.daytag { display:inline-block; margin:6px auto 0; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 16px; font-size:15px; color:var(--muted); }
+  #days { font:700 20px var(--serif); color:var(--sage); }
+  /* breathing flower: opens on the in breath, folds on the out breath; the outer ring is the minute */
+  .orb { display:block; position:relative; padding:0; border:0; background:none; cursor:pointer; border-radius:50%; width:250px; height:250px; margin:10px auto 6px; -webkit-tap-highlight-color:transparent; }
+  .orb svg { width:100%; height:100%; display:block; }
+  .orb .flower, .orb .p1, .orb .p2, .orb .p3 { transform-box:view-box; transform-origin:100px 100px; transition:transform 6s ease-in-out; }
+  .orb .flower { transform:scale(.62); }
+  .orb.in .flower { transform:scale(1); transition-duration:4s; }
+  .orb.in .p1 { transform:rotate(22deg); transition-duration:4s; }
+  .orb.in .p2 { transform:rotate(-22deg); transition-duration:4s; }
+  .orb.in .p3 { transform:rotate(30deg); transition-duration:4s; }
+  .orb .prog { stroke-dasharray:100; stroke-dashoffset:100; }
+  .orb.on .prog { stroke-dashoffset:0; transition:stroke-dashoffset 60s linear; }
+  .orb text { font:600 22px var(--serif); fill:var(--sage); text-anchor:middle; }
+  .breathe p.say { font:600 22px var(--serif); color:var(--sage); margin:0 0 6px; }
+  .faq { max-width:640px; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:16px; margin-top:8px; }
+  .faq summary { cursor:pointer; list-style:none; position:relative; padding:15px 48px 15px 18px; font-weight:600; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; position:absolute; right:18px; top:50%; translate:0 -50%; font:400 24px/1 var(--serif); color:var(--sage); transition:rotate .25s; }
+  .faq details[open] summary::after { rotate:45deg; }
+  .faq details p { margin:0; padding:0 18px 16px; color:var(--muted); font-size:15px; }
+  .top a { text-decoration:none; color:var(--sage); border:1.5px solid var(--sage); border-radius:999px; padding:8px 16px; font-size:14px; font-weight:600; }
 </style>
 </head>
 <body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
 <main>
-  <div class="top">
-    <img src="logo.png" alt="Samana">
-    <h1>Samana, a calm companion for PCOS</h1>
-    <p class="lead">Samana is a free app for people living with PCOS (polycystic ovary syndrome). It gives you a plan that fits your body, one small step each day, and a cycle tracker that works for irregular cycles. No calorie counting, no guilt.</p>
+<section class="hero" id="hero">
+  <div class="blob a"></div><div class="blob b"></div>
+  <header class="wrap top"><strong>Samana</strong><a href="#get">Get the app</a></header>
+  <div class="wrap herogrid">
+    <div>
+      <h1 id="title">Not 28 days? You are not broken</h1>
+      <p>A calm companion app for PMOS, formerly called PCOS.</p>
+    </div>
+    <div class="bloomwrap">
+      <svg class="bloom" viewBox="-12 8 324 290" role="img" aria-label="A flower opening around the Samana companion, under the phases of the moon">
+        <g class="moon" style="animation-delay:0.90s"><circle cx="11.1" cy="113.2" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/></g><g class="moon" style="animation-delay:1.02s"><circle cx="44.4" cy="65.7" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/><path d="M44.4 56.7A9 9 0 0 1 44.4 74.7A4.5 9 0 0 0 44.4 56.7Z" fill="#4F7359"/></g><g class="moon" style="animation-delay:1.14s"><circle cx="93.1" cy="34.1" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/><path d="M93.1 25.1A9 9 0 0 1 93.1 43.1A0.01 9 0 0 1 93.1 25.1Z" fill="#4F7359"/></g><g class="moon" style="animation-delay:1.26s"><circle cx="150.0" cy="23.0" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/><circle cx="150.0" cy="23.0" r="9" fill="#4F7359"/></g><g class="moon" style="animation-delay:1.38s"><circle cx="206.9" cy="34.1" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/><path d="M206.9 25.1A9 9 0 0 0 206.9 43.1A0.01 9 0 0 0 206.9 25.1Z" fill="#4F7359"/></g><g class="moon" style="animation-delay:1.50s"><circle cx="255.6" cy="65.7" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/><path d="M255.6 56.7A9 9 0 0 0 255.6 74.7A4.5 9 0 0 1 255.6 56.7Z" fill="#4F7359"/></g><g class="moon" style="animation-delay:1.62s"><circle cx="288.9" cy="113.2" r="9" fill="none" stroke="#6B8773" stroke-width="1.3"/></g>
+        <g class="sway"><g transform="rotate(0 150 175)"><path class="petal" style="animation-delay:0.10s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(36 150 175)"><path class="petal" style="animation-delay:0.16s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(72 150 175)"><path class="petal" style="animation-delay:0.22s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(108 150 175)"><path class="petal" style="animation-delay:0.28s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(144 150 175)"><path class="petal" style="animation-delay:0.34s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(180 150 175)"><path class="petal" style="animation-delay:0.40s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(216 150 175)"><path class="petal" style="animation-delay:0.46s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(252 150 175)"><path class="petal" style="animation-delay:0.52s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(288 150 175)"><path class="petal" style="animation-delay:0.58s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(324 150 175)"><path class="petal" style="animation-delay:0.64s" d="M150 175 C116 135.8 122.8 79.8 150 63 C177.2 79.8 184 135.8 150 175Z" fill="#F6DCD8"/></g><g transform="rotate(18 150 175)"><path class="petal" style="animation-delay:0.45s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(54 150 175)"><path class="petal" style="animation-delay:0.51s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(90 150 175)"><path class="petal" style="animation-delay:0.57s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(126 150 175)"><path class="petal" style="animation-delay:0.63s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(162 150 175)"><path class="petal" style="animation-delay:0.69s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(198 150 175)"><path class="petal" style="animation-delay:0.75s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(234 150 175)"><path class="petal" style="animation-delay:0.81s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(270 150 175)"><path class="petal" style="animation-delay:0.87s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(306 150 175)"><path class="petal" style="animation-delay:0.93s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(342 150 175)"><path class="petal" style="animation-delay:0.99s" d="M150 175 C123 144.9 128.4 101.9 150 89 C171.6 101.9 177 144.9 150 175Z" fill="#EEC3BD"/></g><g transform="rotate(0 150 175)"><path class="petal" style="animation-delay:0.80s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(45 150 175)"><path class="petal" style="animation-delay:0.86s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(90 150 175)"><path class="petal" style="animation-delay:0.92s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(135 150 175)"><path class="petal" style="animation-delay:0.98s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(180 150 175)"><path class="petal" style="animation-delay:1.04s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(225 150 175)"><path class="petal" style="animation-delay:1.10s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(270 150 175)"><path class="petal" style="animation-delay:1.16s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g><g transform="rotate(315 150 175)"><path class="petal" style="animation-delay:1.22s" d="M150 175 C129 154 133.2 124 150 115 C166.8 124 171 154 150 175Z" fill="#FBEAE7"/></g></g>
+        <g transform="translate(113 134) scale(1.16)"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#fff" stroke="#6B8773" stroke-width="2"/><g fill="#EFAFA6" opacity=".7"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g fill="#363F39"><circle cx="25" cy="36" r="2.6"/><circle cx="39" cy="36" r="2.6"/></g><path d="M27 46 q5 4 10 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+      </svg>
+      <p class="daytag"><b id="days">34</b> days is data, not late</p>
+    </div>
   </div>
+  <div class="wrap" style="position:relative;text-align:center"><a class="btn" href="#why-it-feels">Understand PMOS</a></div>
+  <div class="cue" aria-hidden="true"></div>
+</section>
 
-  <h2>What Samana does</h2>
-  <ul class="cards">
-    <li><strong>A plan that fits you</strong>Answer a few questions about your symptoms, body and kitchen, and see your pattern and a first-week plan before you pay for anything.</li>
-    <li><strong>Gentle daily steps</strong>One main thing each day, with an easier version for foggy days, and friendly reminders from a companion you name yourself.</li>
-    <li><strong>Movement that adapts</strong>Short guided sessions with animated figures, matched to your body, energy and symptoms.</li>
-    <li><strong>Food in portions</strong>Plates and palms, not calories, in the foods you actually eat. A smart meal check shows how steady a meal will keep your energy.</li>
-    <li><strong>A cycle tracker for any length</strong>Cycles from 21 to 180 days or more, with no "late" alerts.</li>
-    <li><strong>Insights from your own check-ins</strong>See how your sleep, energy and stress move over time, and share a summary with your doctor.</li>
+<div class="marquee" aria-hidden="true"><div>
+  <span>No calorie counting</span>•<span>No "late" alerts</span>•<span>No guilt</span>•<span>No ads</span>•<span>One small step a day</span>•<span>No calorie counting</span>•<span>No "late" alerts</span>•<span>No guilt</span>•<span>No ads</span>•<span>One small step a day</span>•
+</div></div>
+
+<section class="wrap" id="why-it-feels">
+  <div class="buddy fade"><button type="button" aria-label="Say hello to the companion"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#E8EFE9" stroke="#6B8773" stroke-width="2"/><g fill="#F2B8A0" opacity=".65"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g class="face"><g fill="#363F39"><circle cx="25" cy="36" r="2.6"/><circle cx="39" cy="36" r="2.6"/></g><g fill="#fff"><circle cx="25.8" cy="35" r=".8"/><circle cx="39.8" cy="35" r=".8"/></g><path d="M21 30.5 q4 -2.5 8 .5" stroke="#363F39" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M43 30.5 q-4 -2.5 -8 .5" stroke="#363F39" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M28 46.5 q4 2.5 8 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><g class="joy"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg></button><p>You are not imagining it. Let us look together.</p></div>
+  <h2 class="fade">Why it can feel like everything at once</h2>
+  <p class="lead fade">These can be connected. You may have some and not others.</p>
+  <ul class="thread" id="thread">
+    <li><h3>Cycle</h3>Periods that come far apart, unpredictably, or not at all.</li>
+    <li><h3>Skin and hair</h3>Acne, oily skin, extra hair, or thinning hair, often linked to higher androgens.</li>
+    <li><h3>Energy and blood sugar</h3>The body often needs more insulin to do the same job, which can leave you tired or craving.</li>
+    <li><h3>Mood and mind</h3>Anxiety and low mood are more common. It is not a weakness.</li>
+    <li><h3>Long-term health</h3>A higher chance of type 2 diabetes, high blood pressure and cholesterol, so check-ups matter.</li>
   </ul>
+  <p>WHO estimates that 10 to 13% of women of reproductive age have it, and up to 70% of them do not know.</p>
+  <p class="small">Sources: <a href="https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome">WHO fact sheet</a> and the <a href="https://doi.org/10.1093/humrep/dead156">2023 international evidence-based guideline</a>.</p>
+</section>
 
-  <h2>Your data and Google sign-in</h2>
-  <div class="box">
-    <p style="margin:0">Your check-ins, meals, cycle and body details are stored on your phone first, and you can use Samana without an account. If you choose <strong>Continue with Google</strong>, Samana receives only your email address, name and profile picture, and uses them only to create your account, back up your data and restore it on a new phone. We never sell your data and we do not show ads.</p>
-    <ul>
-      <li>Read the full <a href="privacy.html">Privacy Policy</a>.</li>
-      <li>See how to <a href="delete-account.html">delete your account and data</a>.</li>
-    </ul>
+<section class="band">
+  <div class="wrap fade">
+    <h2>PCOS has a new name</h2>
+    <p class="lead">In 2026 an international consensus renamed it polyendocrine metabolic ovarian syndrome. The old name pointed at ovarian cysts, which you do not need to have. The new one says what it involves: several hormones, and metabolism as well as the ovaries. Your diagnosis and care stay the same.</p>
+    <p class="small">Source: <a href="https://doi.org/10.1016/S0140-6736(26)00717-8">The Lancet, May 2026</a></p>
   </div>
+</section>
 
-  <footer>
-    <p>Samana is a lifestyle companion, not medical care. Always consult your gynaecologist or endocrinologist.</p>
-    <p>Samana, by Prince Singh, Bengaluru, India &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="delete-account.html">Delete your data</a> &nbsp;·&nbsp; <a href="mailto:singharnav7177@gmail.com">Contact</a></p>
-  </footer>
+<section class="wrap fade" id="noticing">
+  <div class="buddy fade"><button type="button" aria-label="Say hello to the companion"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#E8EFE9" stroke="#6B8773" stroke-width="2"/><g fill="#F2B8A0" opacity=".65"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g class="face"><g fill="#363F39"><circle cx="25" cy="36" r="2.6"/><circle cx="39" cy="36" r="2.6"/></g><g fill="#fff"><circle cx="25.8" cy="35" r=".8"/><circle cx="39.8" cy="35" r=".8"/></g><path d="M27 46 q5 4 10 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><g class="joy"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg></button><p>What have you been noticing lately?</p></div>
+  <h2>What are you noticing?</h2>
+  <p class="lead">Tap one. This is general information, not a diagnosis, and each of these can have other causes too.</p>
+  <div class="chips" role="group" aria-label="Choose what you are noticing">
+    <button type="button" data-k="tired" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Tired</button>
+    <button type="button" data-k="cravings" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>Cravings</button>
+    <button type="button" data-k="cycle" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Long cycles</button>
+    <button type="button" data-k="hair" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>Hair fall</button>
+    <button type="button" data-k="skin" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>Acne</button>
+    <button type="button" data-k="fog" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 17H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 9a4 4 0 0 1-2 8Z"/><path d="M7 21h10"/></svg>Brain fog</button>
+  </div>
+  <div class="answer" id="answer" aria-live="polite">
+    <p id="why">With PMOS the body often needs more insulin, which can add to tiredness. Poor sleep, low iron and thyroid problems can too, so it is worth checking.</p>
+    <p><strong>One thing you can try:</strong> <span id="try">Add some protein to your next breakfast and see how the afternoon feels.</span></p>
+  </div>
+</section>
+
+<section class="story" id="how">
+  <div class="wrap fade">
+    <h2>See what a day with Samana looks like</h2>
+    <p class="lead">Answer a few questions about your symptoms, body and kitchen, and you see your pattern and first week before any paywall. Then keep scrolling.</p>
+  </div>
+  <div class="track" id="track">
+    <div class="stage">
+      <div class="captions">
+        <div class="slide now"><h3>Today: one step</h3><p>Check in in a few seconds. You get one main action, with an easier version for foggy days. No calorie counting.</p><img src="screens/today.png" alt="Samana Today screen"></div>
+        <div class="slide"><h3>Guides: the why</h3><p>Short reads on what is happening and one small thing to try.</p><img src="screens/guide.png" alt="Samana Guides screen"></div>
+        <div class="slide"><h3>Cycle: any length</h3><p>Log your period. Long and uneven cycles are fine, with no late alerts.</p><img src="screens/cycle.png" alt="Samana Cycle screen"></div>
+        <div class="slide"><h3>Insights: your patterns</h3><p>See sleep, energy and stress over time, and take a summary to your doctor.</p><img src="screens/insights.png" alt="Samana Insights screen"></div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <img class="now" src="screens/today.png" alt="">
+        <img src="screens/guide.png" alt="">
+        <img src="screens/cycle.png" alt="">
+        <img src="screens/insights.png" alt="">
+      </div>
+      <div class="dots" aria-hidden="true"><i class="now"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="breathe">
+  <div class="wrap fade">
+    <div class="buddy fade"><button type="button" aria-label="Say hello to the companion"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#E8EFE9" stroke="#6B8773" stroke-width="2"/><g fill="#F2B8A0" opacity=".65"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g class="face"><g fill="#363F39"><circle cx="25" cy="36" r="2.6"/><circle cx="39" cy="36" r="2.6"/></g><g fill="#fff"><circle cx="25.8" cy="35" r=".8"/><circle cx="39.8" cy="35" r=".8"/></g><path d="M27 46 q5 4 10 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><g class="joy"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg></button><p>Breathe with me, if you like.</p></div>
+    <h2>Try one calm minute, right here</h2>
+    <p class="lead">Slow breathing can help you settle. Breathing in the app is free.</p>
+    <button type="button" class="orb" id="orb" aria-label="Start or stop one minute of breathing">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#DCE6DE" stroke-width="3"/>
+        <circle class="prog" cx="100" cy="100" r="94" fill="none" stroke="#4F7359" stroke-width="4" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/>
+        <g class="flower"><g class="p1"><path transform="rotate(0 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(45 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(90 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(135 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(180 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(225 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(270 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/><path transform="rotate(315 100 100)" d="M100 100 C70 71.3 76 30.299999999999997 100 18 C124 30.299999999999997 130 71.3 100 100Z" fill="#CFE0D3"/></g><g class="p2"><path transform="rotate(22.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(67.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(112.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(157.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(202.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(247.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(292.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/><path transform="rotate(337.5 100 100)" d="M100 100 C76 77.6 80.8 45.6 100 36 C119.2 45.6 124 77.6 100 100Z" fill="#A9C6B1"/></g><g class="p3"><path transform="rotate(0 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/><path transform="rotate(60 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/><path transform="rotate(120 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/><path transform="rotate(180 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/><path transform="rotate(240 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/><path transform="rotate(300 100 100)" d="M100 100 C81 83.9 84.8 60.9 100 54 C115.2 60.9 119 83.9 100 100Z" fill="#7FA189"/></g></g>
+        <circle cx="100" cy="100" r="24" fill="#fff"/>
+        <text id="secs" x="100" y="108">&#9654;</text>
+      </svg>
+    </button>
+    <p class="say" id="orbText" aria-live="polite">Tap the flower to begin</p>
+    <p class="small">Breathe at your own comfort, and stop if you feel dizzy.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap fade">
+    <h2>Things you can stop worrying about</h2>
+    <p class="lead">Tap a myth to see what we know.</p>
+    <div class="myths">
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"You caused this."</strong><span class="truth"><span><b>What we know</b>No. Genes and environment play a part, and the full cause is still unknown. It is not something you did.</span></span></button>
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"You must cut out carbs, dairy or gluten."</strong><span class="truth"><span><b>What we know</b>No single way of eating is proven best. Choose one you can keep up.</span></span></button>
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"A detox tea will fix it."</strong><span class="truth"><span><b>What we know</b>There is no cure. Regular meals, sleep, movement and care from your doctor do more.</span></span></button>
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"Lean women cannot have it."</strong><span class="truth"><span><b>What we know</b>They can. It happens at every body size.</span></span></button>
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"You will never get pregnant."</strong><span class="truth"><span><b>What we know</b>Ovulation can be irregular, but many women conceive, and there is real help.</span></span></button>
+      <button type="button" class="flip" aria-expanded="false"><em>Myth</em><strong>"Only hard workouts count."</strong><span class="truth"><span><b>What we know</b>Strength work and walking, done steadily, count.</span></span></button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap fade">
+    <div class="buddy fade"><button type="button" aria-label="Say hello to the companion"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#E8EFE9" stroke="#6B8773" stroke-width="2"/><g fill="#F2B8A0" opacity=".65"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g class="face"><g fill="#363F39"><circle cx="25" cy="36" r="2.6"/><circle cx="39" cy="36" r="2.6"/></g><g fill="#fff"><circle cx="25.8" cy="35" r=".8"/><circle cx="39.8" cy="35" r=".8"/></g><path d="M27 46 q5 4 10 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><g class="joy"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg></button><p>Here is how we keep it honest.</p></div>
+    <h2>How we decide what to tell you</h2>
+    <div class="rules">
+      <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></svg>Guidelines, not trends</h3>We follow the 2023 international guideline and WHO, not social media rules. Guides list their sources where we have a good one.</div>
+      <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.500-1.500-8-4-8-9V5l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></svg>Doctor reviewed</h3>Our guides, food and movement rules were reviewed by two PCOS doctors in December 2026.</div>
+      <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8v.01"/></svg>Honest about limits</h3>We say when research is small or early. We never promise a cure or tell you to stop a medicine.</div>
+      <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>Rules, not guesswork</h3>Your plan and the chat follow rules we wrote by hand. The smart meal check is the one feature that uses an AI model.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap fade faq">
+  <h2>Questions you might have</h2>
+  <details><summary>Is Samana free?</summary><p>Your period and cycle log, mood and companion, breathing, a helpline and your own past days are free, with no ads. Everything else is Samana Pro: monthly, or yearly with a 7-day free trial. The store shows the price before you pay.</p></details>
+  <details><summary>My periods are irregular. Will it work?</summary><p>Yes. It accepts cycles from 21 to 180 days or more, and never tells you that a period is late.</p></details>
+  <details><summary>Do I need an account?</summary><p>No, you can start without one. Signing in is needed for Pro, backup and the smart meal check.</p></details>
+  <details><summary>Is my data private?</summary><p>What you log is stored on your phone first. We never sell your data. The <a href="privacy.html">Privacy Policy</a> lists what is collected and why.</p></details>
+  <details><summary>Does it replace my doctor?</summary><p>No. It is a lifestyle companion. It can help you notice patterns and take a summary to your appointment.</p></details>
+  <details><summary>Is it on iPhone?</summary><p id="iosAnswer">The iPhone app is coming soon. It is on Google Play today.</p></details>
+</section>
+
+<section class="wrap fade end" id="get">
+  <div class="card">
+    <div class="buddy fade"><button type="button" aria-label="Say hello to the companion"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17 C27 7 37 1 45 6 C45 14 39 20 32 17 Z" fill="#4F7359"/><circle cx="32" cy="38" r="23" fill="#E8EFE9" stroke="#6B8773" stroke-width="2"/><g fill="#F2B8A0" opacity=".65"><circle cx="19.5" cy="44" r="4.2"/><circle cx="44.5" cy="44" r="4.2"/></g><g class="face"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><g class="joy"><path d="M21 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 37 q3.5 -4.5 7 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 45 q6 7 12 0" stroke="#363F39" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg></button><p>Start whenever you like. Small counts.</p></div>
+    <h2>Start where you are</h2>
+    <p>Free, with no ads:</p>
+    <ul>
+      <li>Period and cycle log</li>
+      <li>Mood and companion</li>
+      <li>Breathing and a helpline</li>
+      <li>Your own past days</li>
+    </ul>
+    <p class="note">Everything else is Samana Pro, a subscription you can cancel.</p>
+    <a class="btn ios" id="iosEnd" hidden>Download on the App Store</a>
+    <a class="btn" id="playEnd" href="https://play.google.com/store/apps/details?id=com.samana.pcos&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhome%26utm_content%3Dend_button">Get it on Google Play</a>
+    <p class="note soon" id="soon">The iPhone app is coming soon.</p>
+  </div>
+  <div class="data">
+    <h3>Your data and Google sign-in</h3>
+    <p>Your check-ins, meals, cycle and body details are stored on your phone first, and you can use Samana without an account. If you choose <strong>Continue with Google</strong>, Samana receives only your email address, name and profile picture, and uses them only to create your account, back up your data and restore it on a new phone. We never sell your data.</p>
+    <p>Read the <a href="privacy.html">Privacy Policy</a>, or see how to <a href="delete-account.html">delete your account and data</a>.</p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>Samana is a lifestyle companion, not medical care. It does not diagnose or treat. Always consult your gynaecologist or endocrinologist.</p>
+    <p>Samana, by Prince Singh, Bengaluru, India · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your data</a> · <a href="mailto:singharnav7177@gmail.com">Contact</a></p>
+  </div>
+</footer>
+
+<a class="btn cta" id="cta" href="https://play.google.com/store/apps/details?id=com.samana.pcos&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhome%26utm_content%3Dsticky_button">Get Samana on Google Play</a>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  // Which store to offer. Paste the App Store address here once the iPhone app is public:
+  // https://apps.apple.com/app/id6846845953
+  var APP_STORE_URL = '';
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var cta0 = $('#cta'), play = $('#playEnd'), ios = $('#iosEnd'), soon = $('#soon');
+  if (APP_STORE_URL) { ios.href = APP_STORE_URL; soon.hidden = true; }
+  if (isIOS) {
+    play.hidden = true;
+    ios.hidden = !APP_STORE_URL;
+    if (APP_STORE_URL) { cta0.href = APP_STORE_URL; cta0.textContent = 'Get Samana on the App Store'; }
+    else { cta0.hidden = true; }
+  } else if (isAndroid) {
+    soon.hidden = true;
+  } else {
+    ios.hidden = !APP_STORE_URL;   // a computer: show every store that is live
+  }
+
+  if (APP_STORE_URL) $('#iosAnswer').textContent = 'Yes. It is on the App Store and Google Play.';
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // headline, one word at a time
+  var title = $('#title');
+  title.setAttribute('aria-label', title.textContent);
+  title.innerHTML = title.textContent.split(' ').map(function (w, i) {
+    return '<span aria-hidden="true" style="animation-delay:' + (i * 0.08) + 's">' + w + '</span>';
+  }).join(' ');
+
+  // cycle lengths change in the ring
+  var lengths = [34, 71, 52, 112, 45], n = 0;
+  if (!still) setInterval(function () { n = (n + 1) % lengths.length; $('#days').textContent = lengths[n]; }, 1800);
+
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    all('.fade').forEach(function (el) { seen.observe(el); });
+  }
+
+  var notes = {
+    tired: [$('#why').textContent, $('#try').textContent],
+    cravings: ['A strong pull to sugar is common with PMOS and is not a lack of willpower. Long gaps between meals can make it louder.', 'Have a snack with protein or fibre before you get very hungry.'],
+    cycle: ['Ovulation can be irregular with PMOS, so cycles often run long. If you go 90 days or more without a period, please tell your doctor.', 'Note the date each period starts, so your doctor can see your own pattern.'],
+    hair: ['Higher androgens can play a part, and so can stress, low iron or thyroid problems. A doctor can help find which.', 'Write down when you first noticed it and take that to your appointment.'],
+    skin: ['Higher androgens can make skin produce more oil. It says nothing about how you look after yourself, and there are treatments.', 'Ask your doctor or a dermatologist what would suit you.'],
+    fog: ['Losing words or focus is something many people with PMOS describe. Sleep, stress and low iron or vitamins can add to it.', 'Choose one thing for today and put a reminder on it.']
+  };
+  all('.chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      all('.chips button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      $('#why').textContent = notes[b.dataset.k][0];
+      $('#try').textContent = notes[b.dataset.k][1];
+      var a = $('#answer');
+      a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop');
+    });
+  });
+
+  all('.flip').forEach(function (f) {
+    f.addEventListener('click', function () {
+      f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') !== 'true');
+      f.dataset.seen = '1';
+      var done = all('.flip[data-seen]').length;
+      $('#count').textContent = done === 6 ? 'All six cleared. That is a lot less to carry.' : done + ' of 6 myths cleared';
+    });
+  });
+
+  // breathing: in for 4, out for 6, six rounds is one minute
+  var orb = $('#orb'), say = $('#orbText'), secs = $('#secs'), timer = null, tick = null;
+  function rest(text) {
+    clearTimeout(timer); clearInterval(tick); timer = null;
+    orb.classList.remove('in', 'on'); say.textContent = text; secs.textContent = '\u25B6';
+  }
+  function breath(round, inhale) {
+    if (round === 6) return rest('Well done. That was one minute.');
+    var left = inhale ? 4 : 6;
+    orb.classList.toggle('in', inhale);
+    say.textContent = inhale ? 'Breathe in' : 'Breathe out';
+    secs.textContent = left;
+    if (navigator.vibrate) navigator.vibrate(15);
+    clearInterval(tick);
+    tick = setInterval(function () { if (left > 1) secs.textContent = --left; }, 1000);
+    timer = setTimeout(function () { breath(inhale ? round : round + 1, !inhale); }, inhale ? 4000 : 6000);
+  }
+  orb.addEventListener('click', function () {
+    if (timer) return rest('Tap the flower to begin');
+    orb.classList.add('on');
+    breath(0, true);
+  });
+
+  // everything that follows the scroll
+  var thread = $('#thread'), track = $('#track'), bar = $('#bar'), cta = $('#cta');
+  var captions = all('.captions .slide'), screens = all('.phone img'), dots = all('.dots i'), at = 0;
+  // Going up means "take me back": the walkthrough shrinks to one screen, keeping what she sees in place.
+  // It comes back once the section is below the window again.
+  var lastY = scrollY;
+  function fold() {
+    var up = scrollY < lastY - 2, t = track.getBoundingClientRect();
+    if (up && !track.classList.contains('done') && t.top < 0) {
+      var passed = t.bottom <= 0, y = scrollY, top = t.top + scrollY;
+      track.classList.add('done');
+      scrollTo({ top: passed ? y - (t.height - track.offsetHeight) : top, behavior: 'instant' });
+    } else if (track.classList.contains('done') && t.top >= innerHeight) {
+      track.classList.remove('done');
+    }
+    lastY = scrollY;
+  }
+  function onScroll() {
+    fold();
+    var h = innerHeight, max = document.documentElement.scrollHeight - h;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+
+    var mark = h * 0.72, box = thread.getBoundingClientRect();
+    thread.style.setProperty('--fill', Math.max(0, Math.min(box.height, mark - box.top)) + 'px');
+    all('.thread li').forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < mark); });
+
+    var t = track.getBoundingClientRect();
+    var i = track.classList.contains('done') ? at : Math.max(0, Math.min(3, Math.floor((-t.top / (t.height - h)) * 4)));
+    if (i !== at) {
+      at = i;
+      captions.forEach(function (c, k) { c.classList.toggle('now', k === i); });
+      screens.forEach(function (s, k) { s.classList.toggle('now', k === i); s.classList.toggle('past', k < i); });
+      dots.forEach(function (d, k) { d.classList.toggle('now', k === i); });
+    }
+
+    var past = $('#hero').getBoundingClientRect().bottom < 0;
+    var end = $('#get').getBoundingClientRect().top < h;
+    cta.classList.toggle('show', past && !end);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
 </body>
 </html>
